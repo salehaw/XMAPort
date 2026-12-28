@@ -554,14 +554,14 @@ def prepare_fs_config(name, work, content_dir, entries=None):
 _FC_META_RE = re.compile(r'[.^$*+?{}()\\|\[\]]')
 
 # 启用 file_contexts 补全的分区
-_FC_ALLOW_PARTS = ("product", "system_ext")
+_FC_ALLOW_PARTS = ("system", "product", "system_ext")
 
 # 分区默认 label（特殊名单与父级继承均未命中时使用）
 _FC_DEFAULT_LABEL = {
+    "system":     "u:object_r:system_file:s0",
     "product":    "u:object_r:system_file:s0",
     "system_ext": "u:object_r:system_ext_file:s0",
 }
-
 
 def _fc_has_regex(pattern):
     # 检测 file_contexts 规则是否包含正则元字符
