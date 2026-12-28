@@ -93,7 +93,7 @@ ALL_DIRS = [
 
 UNPACK_PARTS = ["system", "system_ext", "product", "odm", "mi_ext", "vendor"]
 PACK_SOURCE_PARTS = ["system", "system_ext", "product"]
-ALL_OUTPUT_PARTS = ["system", "system_ext", "product", "odm", "mi_ext", "vendor", "vendor_dlkm"]
+ALL_OUTPUT_PARTS = ["system", "system_ext", "product", "odm", "mi_ext", "vendor", "vendor_dlkm", "system_dlkm"]
 
 # ---------------- 日志文件（日期-小时.log） ----------------
 _now = datetime.now()
@@ -1335,9 +1335,12 @@ def one_click_port(auto=False):
         info("Adding vendor from target payload...")
         copy_partition_image("vendor", TGT_UNPACK / "vendor.img", pack_cfg, lpc_args, counters)
 
-    # 复制 vendor_dlkm（目标 payload）
+    # 复制 vendor_dlkm & system_dlkm（目标 payload）
     if (TGT_UNPACK / "vendor_dlkm.img").exists():
         copy_partition_image("vendor_dlkm", TGT_UNPACK / "vendor_dlkm.img", pack_cfg, lpc_args, counters)
+    if (TGT_UNPACK / "system_dlkm.img").exists():
+        copy_partition_image("system_dlkm", TGT_UNPACK / "system_dlkm.img", pack_cfg, lpc_args, counters)
+        
 
     # 生成 super.img；空间不足(rc=1)时自动极限精简 → 重打包 product → 重试一次
     log_write("Creating super.img (pack_super={})".format(pack_cfg.get("pack_super", "false")))
